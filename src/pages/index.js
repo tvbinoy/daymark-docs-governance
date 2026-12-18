@@ -6,7 +6,7 @@ import styles from "./index.module.css";
 
 const checks = [
   ["lint:md", "Markdown structure"],
-  ["lint:prose", "US English and terminology"],
+  ["lint:prose", "Editorial style and terminology"],
   ["build", "Routes, links, and anchors"],
   ["lint:site", "Rendered site copy"],
 ];
