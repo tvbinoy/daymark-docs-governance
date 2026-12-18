@@ -1,6 +1,8 @@
 {
+  "globs": ["*.md", "docs/**/*.{md,mdx}", ".github/pull_request_template.md"],
   "config": {
     "default": true,
+    // Line length varies with tables and commands. Docusaurus supplies the page title.
     "MD013": false,
     "MD024": { "siblings_only": true },
     "MD025": { "front_matter_title": "" },

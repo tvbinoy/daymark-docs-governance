@@ -3,12 +3,13 @@ name: PR checks
 on:
   pull_request:
     branches: [main]
+  merge_group:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pr-${{ github.event.pull_request.number }}
+  group: pr-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -16,26 +17,25 @@ jobs:
     name: validate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
 
       - run: npm ci
 
-      - name: Lint Markdown
-        run: npm run lint:md
-
-      - name: Build site (fails on broken internal links)
-        run: npm run build
+      - name: Check Markdown, prose, internal links, and rendered text
+        run: npm run check
         env:
-          DOCS_URL: https://tvbinoy.github.io
-          DOCS_BASE_URL: /docs-as-code-starter/
+          DOCS_URL: https://${{ github.repository_owner }}.github.io
+          DOCS_BASE_URL: /${{ github.event.repository.name }}/
 
-      - name: Check external links
+      - name: Report external links (advisory)
         uses: lycheeverse/lychee-action@v2
+        continue-on-error: true
         with:
-          args: --no-progress --accept 200,206,429 'docs/**/*.md' 'docs/**/*.mdx'
-          fail: false # advisory: external sites go down; set true to enforce
+          args: --no-progress --exclude-all-private --scheme https --scheme http 'docs/**/*.md' 'docs/**/*.mdx' '*.md'

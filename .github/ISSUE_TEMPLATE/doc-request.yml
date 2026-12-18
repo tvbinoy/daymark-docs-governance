@@ -1,13 +1,13 @@
 name: Documentation request
-description: Report a problem or request a change to the docs
+description: Report a documentation gap, a failed procedure, or a publishing issue.
 title: "[Docs]: "
 labels: [documentation]
 body:
   - type: input
     id: page
     attributes:
-      label: Page URL
-      placeholder: https://docs.company.com/docs/...
+      label: Affected page, workflow, or missing topic
+      description: Enter the page URL, a public workflow run link, or the topic you need.
     validations:
       required: true
   - type: dropdown
@@ -19,11 +19,19 @@ body:
         - Missing topic
         - Unclear or hard to follow
         - Broken link or image
+        - Quality check or deployment failure
     validations:
       required: true
   - type: textarea
     id: details
     attributes:
-      label: What should change?
+      label: What were you trying to do?
+      description: Include the step, expected result, and what happened. For a missing topic, describe the task.
     validations:
       required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Relevant output
+      description: Include the failing command, job, or rule ID. Remove credentials and private data.
+      render: text

@@ -1,0 +1,21 @@
+extends: substitution
+message: "Use '%s' instead of '%s'."
+level: error
+scope: [text, text.frontmatter.title, text.frontmatter.description, text.frontmatter.sidebar_label]
+# Product names in the spelling vocabulary still need consistent capitalization.
+vocab: false
+action:
+  name: replace
+swap:
+  'Git[ -]?hub|Git Hub|github|GITHUB': GitHub
+  'GitHub actions': GitHub Actions
+  'GitHub pages': GitHub Pages
+  'MarkDown|markdown': Markdown
+  'MDx|mdx': MDX
+  'NodeJS|Nodejs|nodejs|node\.js': Node.js
+  'NPM|Npm': npm
+  'docusaurus|DocusaurusJS': Docusaurus
+  'MarkdownLint|Markdownlint|markdownLint': markdownlint
+  'pull-request': pull request
+  'web site': website
+  'work flow': workflow

@@ -1,0 +1,9 @@
+{
+  "label": "Developer guides",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "slug": "/category/developer-guides",
+    "description": "Test the production build over HTTP and trace a commit through GitHub Actions."
+  }
+}

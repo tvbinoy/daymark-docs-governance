@@ -1,8 +1,0 @@
-{
-  "label": "Reference & help",
-  "position": 4,
-  "link": {
-    "type": "generated-index",
-    "description": "Field definitions and answers when something is hard to find."
-  }
-}
