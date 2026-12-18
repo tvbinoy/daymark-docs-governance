@@ -1,54 +1,39 @@
 ---
-id: intro
-title: Meet Daymark
+title: How Daymark publishes documentation
 sidebar_label: Overview
-sidebar_position: 1
-description: A quieter way to turn a busy week into a clear next step.
+sidebar_position: 0
+description: Follow one documentation change from a pull request to the public GitHub Pages site.
 ---
 
-Daymark is a simple task planner for people who want to keep their commitments in one place. Capture a task, give it a home, and decide when to work on it.
+Daymark is a working reference for teams that publish documentation from Git.
+The pages you are reading go through the same checks described here.
+The repository holds the content, the editorial rules, and the GitHub Actions workflows.
 
-:::info About this site
+## Follow a change
 
-Daymark is a **fictional product**. This help centre is an original documentation sample; the screens are illustrations, and there is no application to sign in to.
+Suppose you rename a heading on the deployment page. The text reads well, but
+the new heading changes its URL fragment. A link from a troubleshooting page
+still points to the old section.
 
-:::
+1. **Edit the source.** Change the heading and run `npm run check` from the repository root.
+2. **Find the broken reference.** Docusaurus reports the page with the link and the missing anchor. Update the link, or keep the original anchor with an explicit heading ID.
+3. **Open a pull request.** GitHub Actions runs `validate` on the proposed change. A reviewer can now focus on whether the new heading matches the procedure.
+4. **Verify the release.** After the merge, find the run for the commit on `main`. Open the published troubleshooting page and follow the link to its destination.
 
-## Start with one small project
+## Choose a starting point
 
-Imagine you are preparing a website refresh. You need to review the homepage, collect feedback, and check the final links. Daymark gives each piece of work its own task.
-
-![Illustrated Website refresh board with tasks in To do, In progress, and Done.](/img/daymark-board.svg)
-
-*Example workspace: Website refresh. All names and tasks are sample content.*
-
-## Find the right place
-
-| Area | Use it to |
+| If you need to… | Start here |
 | --- | --- |
-| **Inbox** | Capture tasks before assigning them to a project. |
-| **Today** | Find unfinished tasks due today or overdue. |
-| **Upcoming** | See unfinished tasks with a future due date. |
-| **Projects** | Group related tasks and follow their progress. |
+| Understand why a check blocked a merge | [Quality gates](governance/quality-gates.md) |
+| Decide who should review a change | [Change review](governance/change-review.md) |
+| Check the generated site with a script | [Test the build](developers/check-build.md) |
+| Match a commit to its workflow run | [Trace a deployment](developers/trace-deployment.md) |
+| Recover from a failed release | [Troubleshooting](operations/troubleshooting.md) |
 
-Tasks without a due date stay available in their project or Inbox. They do not appear in Today or Upcoming.
+## Where the rules live
 
-## A simple way to work
-
-1. **Capture** the next action as a task.
-2. **Organize** it in a project.
-3. **Plan** a realistic due date, if it needs one.
-4. **Finish** it by setting its status to **Done**.
-
-:::tip Keep the next action small
-
-“Review the homepage heading” is easier to start than “Finish the website.”
-
-:::
-
-## Choose your next step
-
-- [Follow the quick start](getting-started/quick-start.md) to work through one example.
-- [Learn the workspace](getting-started/workspace-basics.md) to understand the views.
-- [Look up task fields](reference/task-fields.md) when you need a specific rule.
-- [Find a solution](reference/troubleshooting.md) when a task is hard to locate.
+The [repository](https://github.com/tvbinoy/daymark-docs-governance) versions
+the lint rules and build settings with the pages they govern. GitHub stores the
+merge requirements and Pages publishing source separately. When you adopt the
+workflow in another repository, configure both [merge controls](governance/change-review.md)
+and [publishing settings](operations/deployment.md).

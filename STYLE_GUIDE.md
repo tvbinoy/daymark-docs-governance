@@ -1,25 +1,44 @@
-# Style guide
+# Daymark style guide
 
-## Voice and tone
+Write for someone who needs to ship a change or diagnose a failure. Start with
+the result they want. Name the tool, the action, and the signal that confirms
+success.
 
-- Write in the second person ("you") and the active voice.
-- Use present tense. Keep sentences short.
-- Say what the reader can do, then how.
+## Use US English
 
-## Structure
+Use **analyze**, **behavior**, **center**, **customize**, and **organization**
+in prose. Preserve the spelling and capitalization of commands, API fields,
+file paths, and quoted error messages. Format those literals as code.
 
-- One topic per page. Start with a one-sentence summary in `description`.
-- Use sentence case for headings. Do not skip heading levels.
-- Use numbered lists for steps and bullets for options.
+| Term | Meaning in Daymark |
+| --- | --- |
+| Pull request (PR) | A proposed change for review. Spell it out on first use. |
+| Workflow run | One execution of a GitHub Actions workflow. |
+| Build | The step that generates the static site in `build/`. |
+| Deployment | The operation that publishes a site artifact to GitHub Pages. |
 
-## Formatting
+Use the product names GitHub Actions, GitHub Pages, Docusaurus, Markdown,
+MDX, Node.js, npm, Vale, and markdownlint consistently.
 
-- Put UI labels, file names, and commands in `code` or **bold** consistently: bold for UI labels, code for files and commands.
-- Always specify the language on code blocks.
-- Write descriptive link text. Never use "click here".
-- Add alt text to every image.
+## Write a verifiable procedure
 
-## Terminology
+- Give each page one task. Set `title`, `description`, and `sidebar_position`
+  in its front matter. Use sentence case for headings and keep levels in order.
+- Name the working directory, prerequisites, and permissions before the first
+  command. Use numbered steps when order matters.
+- Use **bold** for UI labels and inline code for filenames and commands.
+  Specify a language on each fenced code block. Keep output separate so readers
+  can copy commands without prompts or log lines.
+- Include the expected result and a recovery step. For example, “If `build`
+  passes but the site still shows the previous version, check the `deploy`
+  job for the same commit.”
+- Link to source files with relative paths. Use link text that describes the
+  destination. Give informative images alt text that conveys their purpose.
 
-- GitHub, Docusaurus, Markdown, Node.js, npm (always these spellings).
-- Add new product terms to `.github/styles/config/vocabularies/Docs/accept.txt`.
+## Maintain the rules
+
+The [Vale rules](.github/styles/Daymark/) define spelling and terminology
+checks. The [markdownlint configuration](.markdownlint-cli2.jsonc) defines
+structural checks. Run the [local checks](CONTRIBUTING.md#prepare-the-change)
+after editing either policy. Document the reason for any exception and limit
+it to the smallest affected passage.

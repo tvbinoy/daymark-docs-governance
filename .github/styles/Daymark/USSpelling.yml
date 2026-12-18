@@ -1,0 +1,33 @@
+extends: substitution
+message: "Use the US spelling '%s' instead of '%s'."
+level: error
+scope: [text, text.frontmatter.title, text.frontmatter.description, text.frontmatter.sidebar_label]
+ignorecase: true
+matchcase: true
+action:
+  name: replace
+swap:
+  'analys(e|es|ed|ing)': 'analyz$1'
+  'behaviour(s|al)?': 'behavior$1'
+  'cancelled': canceled
+  'cancelling': canceling
+  'centre(s)?': 'center$1'
+  'centred': centered
+  'centring': centering
+  'colour(s|ed|ing)?': 'color$1'
+  'defence(s)?': 'defense$1'
+  'dialogue(s)?': 'dialog$1'
+  'favour(s|ed|ing|able|ite|ites)?': 'favor$1'
+  'fulfil': fulfill
+  'fulfilment': fulfillment
+  'labelled': labeled
+  'labelling': labeling
+  'licence(s)?': 'license$1'
+  'modelling': modeling
+  'organisational': organizational
+  'practise(s|d)?': 'practice$1'
+  'practising': practicing
+  'programme(s)?': 'program$1'
+  'recognis(e|es|ed|ing)': 'recogniz$1'
+  'travell(ed|ing|er|ers)': 'travel$1'
+  '(author|central|custom|final|initial|local|maxim|minim|normal|optim|organ|priorit|standard|summar|synchron|util|visual)is(e|es|ed|ing|ation|ations)': '$1iz$2'

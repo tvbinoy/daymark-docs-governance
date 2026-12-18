@@ -1,15 +1,13 @@
-## What changed
+## Reader impact
 
-<!-- One or two sentences. -->
+<!-- Describe the affected task and what readers can do after this change. Link the issue if available. -->
 
-## Why
+## Verification
 
-<!-- Link the issue, ticket, or release this supports. -->
+<!-- Include the commands you ran and the results. For a rule change, include one passing and one failing example. -->
 
-## Checklist
+## Review
 
-- [ ] I ran `npm run check` locally (lint and build pass)
-- [ ] Links, images, and code samples are verified
-- [ ] Front matter is complete (`title`, `description`, `sidebar_position`)
-- [ ] The page follows the style guide
-- [ ] I requested a review from the right owner
+- [ ] `npm run check` passes on the proposed change.
+- [ ] I tested the affected commands, links, and navigation.
+- [ ] I described any impact on existing URLs or publishing permissions.

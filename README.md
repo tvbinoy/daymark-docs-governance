@@ -1,58 +1,59 @@
-# Daymark help centre
+# Daymark · Documentation governance and CI/CD
 
-An original documentation site for **Daymark**, a fictional personal task planner.
-The product screens are illustrations. This repository contains the help site, not a task-planning application.
+[Read the published reference](https://tvbinoy.github.io/daymark-docs-governance/) · [Inspect workflow runs](https://github.com/tvbinoy/daymark-docs-governance/actions) · [Contribute](CONTRIBUTING.md)
 
-Built by Binoy Varghese with Docusaurus, using the TWT-provided starter as the foundation.
+Daymark publishes its own documentation through the pipeline it describes.
+A change to a page, a Vale rule, or a deployment workflow goes through a
+pull request. The same commands run locally, on the pull request, and on
+the merged commit before publication.
 
-## Preview locally
+## What blocks a merge
 
-Use Node.js 20 or later and run these commands from the repository root:
+The `main` ruleset requires a pull request and the `validate` check from
+GitHub Actions. The [PR workflow](.github/workflows/pr-check.yml) runs
+`npm ci` and `npm run check` with read access to repository contents.
+The first failing stage stops validation.
 
-```bash
-npm ci
-npm start
-```
+| Stage | What it catches | Policy |
+| --- | --- | --- |
+| `lint:md` | Skipped heading levels, malformed lists, and missing fence languages | [markdownlint configuration](.markdownlint-cli2.jsonc) |
+| `lint:prose` | Spelling errors, repeated words, and inconsistent product names | [Vale configuration](.vale.ini) and [Daymark rules](.github/styles/Daymark/) |
+| `build` | Invalid MDX, unresolved Markdown links, missing internal routes, and broken anchors | [Docusaurus configuration](docusaurus.config.js) |
+| `lint:site` | US English and terminology violations in rendered pages, including navigation and homepage copy | [US spelling](.github/styles/Daymark/USSpelling.yml) and [terminology](.github/styles/Daymark/Terminology.yml) |
 
-Open `http://localhost:3000/docs-as-code-starter/`.
+**Why check both source and output?** Source checks point authors to the line
+they can edit. The HTML pass also reaches text generated from React and
+category metadata. External HTTP links get a separate advisory report because
+a third party can rate-limit the runner. Reviewers check the destination and
+test procedures that require product knowledge.
 
-## Content structure
+## How a revision reaches readers
 
-| Location | Content |
-| --- | --- |
-| `docs/intro.md` | Product overview and sample disclosure |
-| `docs/getting-started/` | Quick start and workspace basics |
-| `docs/guides/` | Task management, projects, and weekly planning |
-| `docs/reference/` | Field definitions and troubleshooting |
-| `src/pages/` | Homepage and its layout styles |
-| `src/css/custom.css` | Site colours, typography, and documentation styles |
-| `static/img/` | Original logo, favicon, and illustrated project board |
+The [Pages workflow](.github/workflows/deploy.yml) runs on pushes to `main`.
+It validates the merged revision and uploads the checked `build/` directory.
+A separate job publishes that artifact through the `github-pages` environment.
+Only the deployment job receives `pages: write` and `id-token: write`.
+A failed build prevents the upload and deployment.
 
-## Check a change
+The workflows derive the origin and project path from the GitHub repository.
+Docusaurus uses the same values locally so a preview can reveal a missing
+project prefix before publication. A Pages concurrency group serializes deployments.
 
-```bash
-npm run check
-npm run serve
-```
+## How to verify a release
 
-The check runs Markdown linting and a production build. Broken internal links fail the build.
-Review the production preview, including navigation, mobile layout, images, and light/dark themes.
+- [Test the output with Bash and curl](docs/developers/check-build.md) to catch a route that returns the wrong HTML or a stylesheet that returns a fallback page.
+- [Trace a commit with Node.js](docs/developers/trace-deployment.md) to identify the workflow run, attempt, and failed step.
+- [Recover a failed deployment](docs/operations/troubleshooting.md) when the build passes but the site is missing or stale.
 
-## Review and publish
+## Who owns the policy
 
-Work on a feature branch and open a pull request into `main`. Ask another person to review,
-address their comments on the same branch, and merge after approval.
+[CODEOWNERS](.github/CODEOWNERS) identifies the maintainer.
+The [review guide](docs/governance/change-review.md) defines the evidence to
+provide for code, content, and policy changes. The [style guide](STYLE_GUIDE.md)
+defines US English usage and exceptions for literal commands and identifiers.
 
-The existing GitHub Actions workflow builds and publishes changes merged to `main`.
-GitHub Pages must use **GitHub Actions** as its publishing source.
-
-- [Published site](https://tvbinoy.github.io/docs-as-code-starter/)
-- [Repository](https://github.com/tvbinoy/docs-as-code-starter)
-
-The local defaults and deployment path both use `/docs-as-code-starter/`.
-
-## Attribution
-
-The original Docusaurus starter was provided by Tech Writer's Tribe for the course project.
-Daymark's product concept, help content, visual identity, and illustrations are original sample work.
-The course toolkit and meeting transcripts are not included in this repository.
+GitHub stores the [branch rules](https://github.com/tvbinoy/daymark-docs-governance/rules)
+and Pages source outside Git. To reproduce the controls in another repository,
+require `validate` from GitHub Actions on the default branch and set the
+Pages source to **GitHub Actions**. Keep the job name and the required check
+in sync when editing the workflow.

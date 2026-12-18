@@ -2,23 +2,23 @@
 import { themes as prismThemes } from "prism-react-renderer";
 
 const ORG = "tvbinoy";
-const REPO = "docs-as-code-starter";
-const repositoryUrl = "https://github.com/" + ORG + "/" + REPO;
+const REPO = "daymark-docs-governance";
+const repositoryUrl = `https://github.com/${ORG}/${REPO}`;
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: "Daymark",
-  tagline: "A little clarity for your everyday.",
+  tagline: "Documentation governance and CI/CD with GitHub Actions",
   favicon: "img/favicon.svg",
-  url: process.env.DOCS_URL || "https://" + ORG + ".github.io",
-  baseUrl: process.env.DOCS_BASE_URL || "/" + REPO + "/",
+  url: process.env.DOCS_URL || `https://${ORG}.github.io`,
+  baseUrl: process.env.DOCS_BASE_URL || `/${REPO}/`,
   organizationName: ORG,
   projectName: REPO,
   trailingSlash: false,
   onBrokenLinks: "throw",
   onBrokenAnchors: "throw",
   markdown: { hooks: { onBrokenMarkdownLinks: "throw" } },
-  i18n: { defaultLocale: "en", locales: ["en"] },
+  i18n: { defaultLocale: "en", locales: ["en"], localeConfigs: { en: { htmlLang: "en-US" } } },
   presets: [
     [
       "classic",
@@ -40,17 +40,10 @@ const config = {
         title: "Daymark",
         logo: { alt: "", src: "img/logo.svg" },
         items: [
-          {
-            type: "docSidebar",
-            sidebarId: "mainSidebar",
-            position: "left",
-            label: "Help centre",
-          },
-          {
-            to: "/docs/getting-started/quick-start",
-            label: "Quick start",
-            position: "left",
-          },
+          { to: "/docs/intro", label: "Overview", position: "left" },
+          { to: "/docs/governance/quality-gates", label: "Governance", position: "left", activeBasePath: "docs/governance" },
+          { to: "/docs/developers/check-build", label: "Developer guides", position: "left", activeBasePath: "docs/developers" },
+          { to: "/docs/operations/deployment", label: "Operations", position: "left", activeBasePath: "docs/operations" },
           { href: repositoryUrl, label: "GitHub", position: "right" },
         ],
       },
@@ -58,32 +51,29 @@ const config = {
         style: "dark",
         links: [
           {
-            title: "Start here",
+            title: "Governance",
             items: [
-              { label: "Meet Daymark", to: "/docs/intro" },
-              {
-                label: "Your first project",
-                to: "/docs/getting-started/quick-start",
-              },
+              { label: "Quality gates", to: "/docs/governance/quality-gates" },
+              { label: "Change review", to: "/docs/governance/change-review" },
             ],
           },
           {
-            title: "Make it a habit",
+            title: "Operations",
             items: [
-              { label: "Plan your week", to: "/docs/guides/plan-your-week" },
-              {
-                label: "Troubleshooting",
-                to: "/docs/reference/troubleshooting",
-              },
+              { label: "Deployment", to: "/docs/operations/deployment" },
+              { label: "Troubleshooting", to: "/docs/operations/troubleshooting" },
             ],
           },
           {
-            title: "About this project",
-            items: [{ label: "Source on GitHub", href: repositoryUrl }],
+            title: "Repository",
+            items: [
+              { label: "Source code", href: repositoryUrl },
+              { label: "Workflow runs", href: repositoryUrl + "/actions" },
+              { label: "Report an issue", href: repositoryUrl + "/issues/new/choose" },
+            ],
           },
         ],
-        copyright:
-          "Daymark is a fictional product. An original documentation sample by Binoy Varghese. Built with Docusaurus.",
+        copyright: "Daymark · Documentation governance and CI/CD · Binoy Varghese",
       },
       prism: {
         theme: prismThemes.github,

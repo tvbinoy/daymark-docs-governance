@@ -1,8 +1,8 @@
 {
-  "name": "docs-as-code-starter",
+  "name": "daymark-docs-governance",
   "version": "1.0.0",
   "private": true,
-  "description": "Daymark help centre: an original fictional product documentation sample",
+  "description": "Daymark documentation governance and CI/CD reference for Docusaurus and GitHub Pages",
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
@@ -10,10 +10,11 @@
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
     "swizzle": "docusaurus swizzle",
-    "init": "node scripts/init.mjs",
-    "lint:md": "markdownlint-cli2 \"docs/**/*.{md,mdx}\"",
-    "lint:md:fix": "markdownlint-cli2 --fix \"docs/**/*.{md,mdx}\"",
-    "check": "npm run lint:md && npm run build"
+    "lint:md": "markdownlint-cli2",
+    "lint:md:fix": "markdownlint-cli2 --fix",
+    "lint:prose": "vale --no-global docs README.md CONTRIBUTING.md STYLE_GUIDE.md .github/pull_request_template.md",
+    "lint:site": "vale --no-global --glob=\"*.html\" build",
+    "check": "npm run lint:md && npm run lint:prose && npm run build && npm run lint:site"
   },
   "dependencies": {
     "@docusaurus/core": "^3.9.0",
@@ -26,6 +27,7 @@
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "^3.9.0",
+    "@vale-cli/vale": "3.32.0",
     "markdownlint-cli2": "^0.18.0"
   },
   "browserslist": {
@@ -33,6 +35,6 @@
     "development": ["last 3 chrome version", "last 3 firefox version", "last 5 safari version"]
   },
   "engines": {
-    "node": ">=20.0"
+    "node": ">=22"
   }
 }

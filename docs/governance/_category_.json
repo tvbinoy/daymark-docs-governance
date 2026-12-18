@@ -1,0 +1,8 @@
+{
+  "label": "Governance",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "description": "Identify the checks that block a merge and the decisions that need a reviewer."
+  }
+}
