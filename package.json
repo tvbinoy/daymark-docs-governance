@@ -28,7 +28,7 @@
   "devDependencies": {
     "@docusaurus/module-type-aliases": "^3.9.0",
     "@vale-cli/vale": "3.32.0",
-    "markdownlint-cli2": "^0.18.0"
+    "markdownlint-cli2": "^0.24.2"
   },
   "browserslist": {
     "production": [">0.5%", "not dead", "not op_mini all"],
